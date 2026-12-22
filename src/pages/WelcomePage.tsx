@@ -104,7 +104,7 @@ export default function WelcomePage({ onGetIn }: WelcomePageProps) {
   const hasPhotos = photos.length > 0;
 
   return (
-    <div className="lc-page relative flex min-h-screen flex-col overflow-x-clip bg-gradient-to-b from-white via-sky-50 to-blue-100 text-slate-700 selection:bg-sky-200">
+    <div className="lc-page relative flex min-h-screen flex-col overflow-x-clip bg-white text-slate-600 selection:bg-sky-100">
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
         .lc-page{font-family:'Manrope',system-ui,sans-serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
@@ -116,13 +116,13 @@ export default function WelcomePage({ onGetIn }: WelcomePageProps) {
         .lc-rise{animation:lc-rise .7s cubic-bezier(.2,.75,.25,1) both}
         .lc-delay-1{animation-delay:.08s}.lc-delay-2{animation-delay:.16s}.lc-delay-3{animation-delay:.24s}
         .lc-glass{
-          background:linear-gradient(150deg,rgba(255,255,255,.88),rgba(255,255,255,.6));
-          border:1px solid rgba(255,255,255,.9);
-          box-shadow:0 10px 40px rgba(56,120,190,.10),inset 0 1px 0 rgba(255,255,255,.9);
+          background:rgba(255,255,255,.92);
+          border:1px solid rgba(226,232,240,.9);
+          box-shadow:0 8px 30px rgba(15,23,42,.06),inset 0 1px 0 rgba(255,255,255,.9);
           backdrop-filter:blur(18px);
         }
         .lc-glass-hover{transition:transform .3s ease,box-shadow .3s ease,border-color .3s ease}
-        .lc-glass-hover:hover{transform:translateY(-4px);box-shadow:0 18px 50px rgba(56,120,190,.16);border-color:rgba(147,197,253,.9)}
+        .lc-glass-hover:hover{transform:translateY(-4px);box-shadow:0 16px 40px rgba(15,23,42,.10);border-color:rgba(147,197,253,.9)}
         .lc-cta{
           position:relative;overflow:hidden;
           background:linear-gradient(110deg,#38bdf8,#2563eb 55%,#38bdf8);
@@ -146,9 +146,9 @@ export default function WelcomePage({ onGetIn }: WelcomePageProps) {
 
       {/* Soft liquid background blobs */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
-        <div className="lc-float absolute -left-24 top-[-6rem] h-80 w-80 rounded-full bg-sky-200/60 blur-[90px]" />
-        <div className="lc-float absolute right-[-8rem] top-[18%] h-96 w-96 rounded-full bg-blue-200/50 blur-[100px]" style={{ animationDelay: '-3s' }} />
-        <div className="lc-float absolute bottom-[-6rem] left-[28%] h-80 w-80 rounded-full bg-cyan-100/70 blur-[90px]" style={{ animationDelay: '-5s' }} />
+        <div className="lc-float absolute -left-24 top-[-6rem] h-80 w-80 rounded-full bg-sky-100/70 blur-[90px]" />
+        <div className="lc-float absolute right-[-8rem] top-[18%] h-96 w-96 rounded-full bg-blue-50/80 blur-[100px]" style={{ animationDelay: '-3s' }} />
+        <div className="lc-float absolute bottom-[-6rem] left-[28%] h-80 w-80 rounded-full bg-cyan-50/80 blur-[90px]" style={{ animationDelay: '-5s' }} />
       </div>
 
       {/* Community photo slideshow, lightly tinted into the background */}
@@ -162,7 +162,7 @@ export default function WelcomePage({ onGetIn }: WelcomePageProps) {
               aria-hidden={idx !== slide}
             >
               <img src={url} alt={`Community showcase ${idx + 1}`} decoding="async" className="h-full w-full object-cover" />
-              <div className="absolute inset-0 bg-gradient-to-b from-white/70 via-sky-50/60 to-blue-100/70" />
+              <div className="absolute inset-0 bg-white/85" />
             </div>
           ))}
         </div>
@@ -317,7 +317,7 @@ export default function WelcomePage({ onGetIn }: WelcomePageProps) {
       </main>
 
       {/* Footer */}
-      <footer className="relative z-10 border-t border-sky-100/80 bg-white/60 backdrop-blur-md">
+      <footer className="relative z-10 border-t border-slate-100 bg-white/80 backdrop-blur-md">
         <div className="mx-auto flex w-full max-w-6xl flex-col items-center gap-3 px-5 py-7 text-center sm:flex-row sm:justify-between sm:text-left">
           <div className="flex items-center gap-2.5">
             <div className="flex h-9 w-9 items-center justify-center overflow-hidden rounded-xl bg-white shadow-sm">
