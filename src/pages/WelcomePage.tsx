@@ -15,36 +15,43 @@ const CONTACT_INSTAGRAM = '_.Mukhosh._';
 const CONTACT_INSTAGRAM_URL =
   'https://www.instagram.com/_.mukhosh._?utm_source=ig_web_button_share_sheet&fqnt=ZDNlZDc0MzIxNw==';
 
-type Card = {
+type GuideStep = {
   icon: typeof Users;
+  step: string;
   title: string;
   text: string;
 };
 
-const GUIDE_STEPS: Card[] = [
+const GUIDE_STEPS: GuideStep[] = [
   {
     icon: UserPlus,
-    title: '1. Create your account',
+    step: 'Step 1',
+    title: 'Create your account',
     text: 'Sign up with your email and a username. Pick a password you remember.',
   },
   {
     icon: Shield,
-    title: '2. Get verified',
+    step: 'Step 2',
+    title: 'Get verified',
     text: 'Submit your ID for a quick check. Once approved, the whole community opens up.',
   },
   {
     icon: Compass,
-    title: '3. Find your friends',
+    step: 'Step 3',
+    title: 'Find your friends',
     text: 'Discover fellow cadets and send friend requests from the Friends page.',
   },
   {
     icon: Share2,
-    title: '4. Share & chat',
+    step: 'Step 4',
+    title: 'Share & chat',
     text: 'Post moments on the feed, react, comment, and message friends privately.',
   },
 ];
 
-const FEATURES: Card[] = [
+const FEATURES: GuideStep[] = FEATURES_RAW.map((f, i) => ({ ...f, step: `0${i + 1}` }));
+
+const FEATURES_RAW: Omit<GuideStep, 'step'>[] = [
   {
     icon: Users,
     title: 'Find your people',
@@ -228,17 +235,25 @@ export default function WelcomePage({ onGetIn }: WelcomePageProps) {
             <p className="mb-2 text-[10px] font-bold uppercase tracking-[.3em] text-sky-500">User guide</p>
             <h2 className="text-3xl font-extrabold tracking-tight text-slate-800 sm:text-4xl">How it works</h2>
           </div>
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {GUIDE_STEPS.map(({ icon: Icon, title, text }) => (
-              <article key={title} className="lc-glass lc-glass-hover rounded-3xl p-5 text-left">
-                <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-sky-100 to-blue-100 text-blue-600">
-                  <Icon size={21} />
+          <ol className="relative grid gap-10 sm:grid-cols-2 sm:gap-x-6 lg:grid-cols-4 lg:gap-x-4">
+            {GUIDE_STEPS.map(({ icon: Icon, step, title, text }, i) => (
+              <li key={title} className="group relative text-center lg:text-left">
+                {/* connector line to the next step (desktop) */}
+                {i < GUIDE_STEPS.length - 1 && (
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute left-[calc(50%+2.75rem)] right-[calc(-50%+2.75rem)] top-7 hidden border-t-2 border-dashed border-sky-200 transition-colors duration-300 group-hover:border-sky-400 lg:block"
+                  />
+                )}
+                <div className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-sky-500 to-blue-600 text-white shadow-lg shadow-blue-500/25 transition-all duration-300 group-hover:-translate-y-1 group-hover:shadow-xl group-hover:shadow-blue-500/35 lg:mx-0">
+                  <Icon size={24} />
                 </div>
-                <h3 className="text-sm font-bold text-slate-800">{title}</h3>
-                <p className="mt-1.5 text-[13px] leading-6 text-slate-500">{text}</p>
-              </article>
+                <p className="text-[10px] font-bold uppercase tracking-[.24em] text-sky-500">{step}</p>
+                <h3 className="mt-1.5 text-base font-bold text-slate-800">{title}</h3>
+                <p className="mx-auto mt-2 max-w-[16rem] text-[13px] leading-6 text-slate-500 lg:mx-0">{text}</p>
+              </li>
             ))}
-          </div>
+          </ol>
         </section>
 
         {/* Features */}
