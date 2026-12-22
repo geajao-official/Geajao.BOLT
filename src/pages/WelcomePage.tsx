@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import {
   ArrowRight, BookOpen, Heart, Instagram, Mail, MessageCircle, Share2,
-  Shield, UserPlus, Users, Compass, Sparkles,
+  Shield, UserPlus, Users, Compass,
 } from 'lucide-react';
 import { supabase } from '@/lib/supabase';
 import Logo from '@/components/Logo';
@@ -195,20 +195,13 @@ export default function WelcomePage({ onGetIn }: WelcomePageProps) {
       {/* Hero */}
       <main className="relative z-10 mx-auto w-full max-w-6xl flex-1 px-5 pt-10 sm:px-8">
         <section className="lc-rise mx-auto max-w-2xl text-center">
-          <div className="lc-glass mb-6 inline-flex items-center gap-2 rounded-full px-4 py-2 text-[10px] font-semibold uppercase tracking-[.22em] text-sky-600 sm:text-xs">
-            <Sparkles size={13} className="text-sky-500" />
-            A community built for cadets
-          </div>
           <h1 className="mb-4 text-5xl font-extrabold tracking-tight text-slate-800 sm:text-6xl">
             Cholo{' '}
             <span className="bg-gradient-to-r from-sky-400 via-blue-500 to-cyan-400 bg-clip-text text-transparent">
               Geajai.
             </span>
           </h1>
-          <p lang="bn" className="mb-5 text-xl font-bold text-sky-600 sm:text-2xl">চলো গ্যাজাই</p>
-          <p className="mx-auto mb-8 max-w-xl text-sm leading-7 text-slate-500 sm:text-base sm:leading-8">
-            Your own corner of the internet to meet fellow cadets, share moments, and keep your circle close. Simple, clean, and made for you.
-          </p>
+          <p lang="bn" className="mb-8 text-xl font-bold text-sky-600 sm:text-2xl">চলো গ্যাজাই</p>
           <div className="lc-rise lc-delay-1 relative mb-6 flex flex-col items-center justify-center gap-4 sm:flex-row">
             <button
               onClick={onGetIn}
@@ -227,11 +220,6 @@ export default function WelcomePage({ onGetIn }: WelcomePageProps) {
             </a>
             <span className="lc-ripple hidden sm:block" style={{ width: 240, height: 240 }} />
           </div>
-          <div className="lc-rise lc-delay-2 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs font-medium text-slate-500">
-            <span className="inline-flex items-center gap-2"><Shield size={14} className="text-sky-500" /> Verified community</span>
-            <span className="inline-flex items-center gap-2"><Users size={14} className="text-sky-500" /> Made for cadets</span>
-            <span className="inline-flex items-center gap-2"><Heart size={14} className="text-sky-500" /> Find your circle</span>
-          </div>
         </section>
 
         {/* User guide */}
@@ -239,7 +227,6 @@ export default function WelcomePage({ onGetIn }: WelcomePageProps) {
           <div className="mb-8 text-center">
             <p className="mb-2 text-[10px] font-bold uppercase tracking-[.3em] text-sky-500">User guide</p>
             <h2 className="text-3xl font-extrabold tracking-tight text-slate-800 sm:text-4xl">How it works</h2>
-            <p className="mx-auto mt-2 max-w-lg text-sm text-slate-500">Four simple steps to get started. No confusion, no clutter.</p>
           </div>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {GUIDE_STEPS.map(({ icon: Icon, title, text }) => (
@@ -257,9 +244,7 @@ export default function WelcomePage({ onGetIn }: WelcomePageProps) {
         {/* Features */}
         <section id="features" className="lc-rise lc-delay-2 mx-auto mt-16 max-w-5xl scroll-mt-24 sm:mt-20">
           <div className="mb-8 text-center">
-            <p className="mb-2 text-[10px] font-bold uppercase tracking-[.3em] text-sky-500">Features</p>
-            <h2 className="text-3xl font-extrabold tracking-tight text-slate-800 sm:text-4xl">Everything in one place</h2>
-            <p className="mx-auto mt-2 max-w-lg text-sm text-slate-500">All the important things, kept simple.</p>
+            <h2 className="text-3xl font-extrabold tracking-tight text-slate-800 sm:text-4xl">Features</h2>
           </div>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {FEATURES.map(({ icon: Icon, title, text }) => (
@@ -278,10 +263,7 @@ export default function WelcomePage({ onGetIn }: WelcomePageProps) {
         <section id="contact" className="lc-rise lc-delay-3 mx-auto mb-20 mt-16 max-w-3xl scroll-mt-24 sm:mt-20">
           <div className="lc-glass rounded-[2rem] p-7 text-center sm:p-9">
             <p className="mb-2 text-[10px] font-bold uppercase tracking-[.3em] text-sky-500">Contact</p>
-            <h2 className="text-2xl font-extrabold tracking-tight text-slate-800 sm:text-3xl">Need help? Talk to us.</h2>
-            <p className="mx-auto mt-2 max-w-md text-sm text-slate-500">
-              Questions, feedback, or trouble signing in? Reach out any time.
-            </p>
+            <h2 className="text-2xl font-extrabold tracking-tight text-slate-800 sm:text-3xl">Contact</h2>
             <div className="mt-7 grid gap-3 sm:grid-cols-2">
               <a
                 href={CONTACT_INSTAGRAM_URL}
